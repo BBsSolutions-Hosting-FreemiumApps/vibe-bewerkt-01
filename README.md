@@ -160,6 +160,28 @@ Komt de site op een eigen domein zoals bbss.to? Vul dat in onder Settings →
 Pages → Custom domain, en zet hetzelfde adres bij "Adres van de website" in de
 editor (tabblad Bedrijf, Geavanceerd).
 
+### Cloudflare Pages
+
+Wil je de site op Cloudflare Pages in plaats van GitHub Pages? Dat gaat ook
+automatisch: `.github/workflows/cloudflare-pages.yml` test, bouwt de site uit
+`inhoud.json` en publiceert de map `site/` op Cloudflare Pages
+(`https://bbss-website.pages.dev`).
+
+Eenmalig instellen:
+
+1. Maak in het Cloudflare-dashboard een API-token met **Cloudflare Pages:Edit**
+   rechten (mal "Edit Cloudflare Workers" werkt ook) en kopieer het account-id
+   (rechts in het dashboard).
+2. Zet in GitHub onder **Settings → Secrets and variables → Actions** twee
+   repository secrets: `CLOUDFLARE_API_TOKEN` en `CLOUDFLARE_ACCOUNT_ID`.
+3. Bij de eerste push naar de hoofdbranch wordt het Pages-project
+   `bbss-website` automatisch aangemaakt.
+
+Eigen domein: voeg bbss.to toe onder **Custom domains** in het Pages-project en
+volg de DNS-instructies. Zet hetzelfde adres bij "Adres van de website" in de
+editor (tabblad Bedrijf, Geavanceerd). Wil je GitHub Pages niet meer gebruiken,
+zet dan bij **Settings → Pages → Source** "None".
+
 ## Hoe het in elkaar zit
 
 ```
