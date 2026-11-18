@@ -9,6 +9,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { renderPage, pagePath } from './site/assets/js/render/page.js';
+import { renderFunnel } from './site/assets/js/render/funnel.js';
 import { checkContent, toJson } from './site/assets/js/content.js';
 
 const LANGS = ['nl', 'en'];
@@ -43,6 +44,9 @@ const { url } = content.site;
 for (const lang of LANGS) {
   written.push(await write(join(pagePath(lang), 'index.html'), renderPage(content, lang)));
 }
+
+// De testfunnel is een losse campagnepagina, te delen via een directe link.
+written.push(await write('test/index.html', renderFunnel(content, 'nl')));
 
 // De editor laadt de gepubliceerde inhoud als startpunt.
 written.push(await write('inhoud.json', toJson(content)));

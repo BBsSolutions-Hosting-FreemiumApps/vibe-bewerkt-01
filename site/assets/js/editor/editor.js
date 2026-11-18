@@ -343,7 +343,10 @@ const TABS = [
         'Geavanceerd',
         text('site.url', 'Adres van de website', { hint: 'Bijvoorbeeld <code>https://bbss.to</code>, zonder / aan het eind.' }) +
           text('site.form.ajaxEndpoint', 'FormSubmit-adres (met JavaScript)') +
-          text('site.form.fallbackAction', 'FormSubmit-adres (zonder JavaScript)'),
+          text('site.form.fallbackAction', 'FormSubmit-adres (zonder JavaScript)') +
+          text('site.funnel.webhook', 'Testfunnel-webhook (optioneel)', {
+            hint: 'Bijvoorbeeld een n8n/Make-webhook: elke testaanvraag op /test/ wordt hierheen gePOST voor de CRM-koppeling en WhatsApp-automatisering. Leeg = uit.',
+          }),
       ),
   },
   {

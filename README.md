@@ -64,6 +64,24 @@ Hier heb ik een keuze gemaakt die jij moet bevestigen:
    van de huidige site: prijzen, opzegbaar per kwartaal, contact binnen 24 uur,
    online in 3 tot 5 werkdagen, SSL, back-ups en AVG.
 
+## Testfunnel op `/test/`
+
+Losse campagnepagina waar bezoekers de automatisering live testen: een
+formulier (slimme formulieren), een live statusoverzicht nadien en een
+WhatsApp-bericht om direct te versturen. Bij het versturen gaat de aanvraag
+naar het FormSubmit-adres (mail naar de beheerder) én krijgt de indiener via
+`_autoresponse` automatisch een gepersonaliseerde bevestigingsmail.
+
+Staat er een webhook-ingesteld onder **Bedrijf → Geavanceerd**
+(`site.funnel.webhook`, bijvoorbeeld een n8n/Make-webhook)? Dan wordt dezelfde
+aanvraag daarheen gePOST. Daarachter kun je in n8n/Make het **klantenoverzicht
+(CRM)** voeden (Google Sheets/Airtable/Notion) en een echte **WhatsApp-trigger**
+via de WhatsApp Cloud API aanzetten — de API-sleutel staat dan veilig in de
+omgevingsvariabelen van n8n/Make, nooit in deze repository.
+
+Teksten van de funnel staan in `inhoud.json` onder `copy.nl.funnel` en
+`copy.en.funnel` en zijn in de editor te bewerken.
+
 ## Twee versies: publiek en bewerken
 
 Net als bij de vcard zijn er twee versies van dezelfde site:

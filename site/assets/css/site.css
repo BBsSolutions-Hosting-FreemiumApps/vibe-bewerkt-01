@@ -2080,3 +2080,23 @@ textarea.field__input {
     display: none !important;
   }
 }
+
+/* Testfunnel (/test/) */
+.funnel__pick {
+  margin-top: 0.75rem;
+}
+
+.funnel-status__list {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.funnel-status__list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}

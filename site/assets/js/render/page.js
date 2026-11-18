@@ -383,6 +383,7 @@ export function renderPage(content, lang, { year = new Date().getFullYear(), pre
   </div>
   <div class="container footer__base">
     <p>${fill(t.footer.rights, { year, name: site.name })}</p>
+    <a href="${root}test/">${t.footer.testFunnel}</a>
     <a href="${root}${pagePath(other)}" hreflang="${other}" lang="${other}">${t.footer.switchTo}</a>
   </div>
   ${fab}
