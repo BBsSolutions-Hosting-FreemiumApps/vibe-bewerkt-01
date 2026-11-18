@@ -28,13 +28,15 @@ jobs:
         with:
           node-version: 22
 
+      # Eerst testen, dan bouwen: bij een kapotte build/test stopt het hier
+      # met een duidelijke melding en blijft de huidige site online.
+      - name: Testen
+        run: npm test
+
       # Bouwt de pagina's uit inhoud.json. Klopt de inhoud niet, dan stopt het
       # hier met een duidelijke melding en blijft de huidige site online.
       - name: Bouwen
         run: npm run build
-
-      - name: Testen
-        run: npm test
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 

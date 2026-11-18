@@ -23,7 +23,7 @@ for (const [lang, doc] of Object.entries(pages)) {
   test(`${lang}: juiste taal, titel en canonical`, () => {
     assert.match(doc, new RegExp(`<html lang="${lang}"`));
     assert.match(doc, /<title>[^<]{20,}<\/title>/);
-    assert.match(doc, /<link rel="canonical" href="https:\/\/bbss\.to\/(en\/)?">/);
+    assert.match(doc, new RegExp(`<link rel="canonical" href="${escapeRegExp(content.site.url)}/(en/)?">`));
     assert.doesNotMatch(doc, /user-scalable|maximum-scale/, 'zoomen moet mogelijk blijven');
   });
 
@@ -93,7 +93,7 @@ test('stijl uit de inhoud: kleurthema, weergave en eigen logo', () => {
   const doc = renderPage(styled, 'nl', { year: 2026 });
   assert.match(doc, /<html lang="nl" data-theme="light" data-accent="ocean"/);
   assert.match(doc, /<img class="brand__mark brand__mark--image" src="data:image\/png;base64,iVBORw0KGgo=" alt="">/);
-  assert.match(doc, /getItem\('bbs-mode'\)\|\|'light'/);
+  assert.match(doc, /includes\(m\)\)m='light'/);
 });
 
 test('de bedrijfsnaam uit de inhoud staat in kop en voet', () => {

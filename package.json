@@ -3,6 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "license": "UNLICENSED",
   "description": "Website van BenBuilds Solutions met pakketcalculator (NL + EN) en een editor op /bewerk/.",
   "engines": {
     "node": ">=20"
@@ -10,6 +11,6 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "node --test",
-    "serve": "python3 -m http.server 4173 --directory site"
+    "serve": "python3 -m http.server 4173 --bind 127.0.0.1 --directory site"
   }
 }

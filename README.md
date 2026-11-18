@@ -145,7 +145,7 @@ editor (tabblad Bedrijf, Geavanceerd).
 ## Hoe het in elkaar zit
 
 ```
-webvb/
+vibe-bewerkt-01/
 ├── inhoud.json            alle inhoud: teksten, prijzen, contact, stijl
 ├── build.mjs              controleert inhoud.json en bouwt de pagina's in site/
 ├── .github/workflows/     publiceert site/ automatisch op GitHub Pages
