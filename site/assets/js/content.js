@@ -52,6 +52,9 @@ export function checkContent(content) {
     for (const key of ['ajaxEndpoint', 'fallbackAction']) {
       if (!/^https:\/\/\S+$/.test(site.form?.[key] ?? '')) add(`site.form.${key}`, 'Het formulieradres moet beginnen met https://.');
     }
+    if (site.funnel?.webhook && !/^https:\/\/\S+$/.test(site.funnel.webhook)) {
+      add('site.funnel.webhook', 'De testfunnel-webhook moet beginnen met https:// (leeg = uitgeschakeld).');
+    }
     if (!Number.isInteger(site.priceCap) || site.priceCap <= 0) add('site.priceCap', 'Het prijsplafond moet een bedrag boven nul zijn.');
     if (typeof site.rating?.score !== 'number' || site.rating.score < 0 || site.rating.score > 5) {
       add('site.rating.score', 'De beoordeling moet tussen 0 en 5 liggen.');

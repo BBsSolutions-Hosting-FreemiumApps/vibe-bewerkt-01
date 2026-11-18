@@ -15,6 +15,9 @@
       "ajaxEndpoint": "https://formsubmit.co/ajax/24a36fb3542b7dc20b50d0f1b1fe6096",
       "fallbackAction": "https://formsubmit.co/24a36fb3542b7dc20b50d0f1b1fe6096"
     },
+    "funnel": {
+      "webhook": ""
+    },
     "priceCap": 6600,
     "rating": {
       "score": 5,
@@ -680,7 +683,83 @@
         "nav": "Op deze site",
         "contact": "Contact",
         "rights": "© {year} {name}",
-        "switchTo": "English"
+        "switchTo": "English",
+        "testFunnel": "Probeer de automatisering live"
+      },
+      "funnel": {
+        "meta": {
+          "title": "Probeer onze automatisering live | BenBuilds Solutions",
+          "description": "Vul het testformulier in en ervaar direct hoe slimme formulieren, het klantenoverzicht (CRM) en automatische triggers werken."
+        },
+        "back": "Terug naar de website",
+        "hero": {
+          "title": "Probeer onze automatisering live",
+          "lead": "Vul hieronder het testformulier in en ervaar zelf wat er gebeurt: je gegevens komen direct bij ons binnen, je krijgt meteen een bevestiging, en onze triggers schieten aan.",
+          "cta": "Start de test"
+        },
+        "modules": {
+          "title": "Drie modules die je nu test",
+          "intro": "Dit is precies wat klanten van ons krijgen: geen beloftes, maar werkende systemen.",
+          "items": [
+            {
+              "icon": "check",
+              "title": "Slimme formulieren",
+              "text": "Aanmeldingen komen direct binnen bij de beheerder, met alle velden netjes op een rij."
+            },
+            {
+              "icon": "users",
+              "title": "Klantenoverzicht (CRM)",
+              "text": "Elke aanvraag wordt automatisch een rij in het klantenoverzicht, met status en opvolging."
+            },
+            {
+              "icon": "send",
+              "title": "Automatische triggers",
+              "text": "Direct na het versturen: een gepersonaliseerde e-mail of WhatsApp-bericht naar de indiener."
+            }
+          ]
+        },
+        "form": {
+          "title": "Jouw testaanvraag",
+          "intro": "Vul het formulier in en klik op versturen. Let op je inbox (en je spammap).",
+          "name": "Naam",
+          "namePlaceholder": "Je naam",
+          "email": "E-mailadres",
+          "emailPlaceholder": "jij@voorbeeld.nl",
+          "phone": "Telefoonnummer (voor WhatsApp)",
+          "phonePlaceholder": "06 12345678",
+          "company": "Bedrijf (optioneel)",
+          "companyPlaceholder": "Je bedrijf",
+          "modulesLabel": "Welke modules wil je testen?",
+          "message": "Waarmee wil je aan de slag? (optioneel)",
+          "messagePlaceholder": "Kort bericht",
+          "optional": "optioneel",
+          "submit": "Verstuur testaanvraag",
+          "sending": "Versturen…",
+          "errors": {
+            "nameMissing": "Vul je naam in.",
+            "emailMissing": "Vul je e-mailadres in.",
+            "emailInvalid": "Dit e-mailadres klopt niet.",
+            "phoneMissing": "Vul je telefoonnummer in.",
+            "phoneInvalid": "Vul een geldig telefoonnummer in (10 tot 15 cijfers)."
+          }
+        },
+        "status": {
+          "title": "Live status van jouw aanvraag",
+          "sent": "Formulier verstuurd",
+          "admin": "Notificatie naar de beheerder ({email})",
+          "reply": "Bevestigingsmail naar jou ({email})",
+          "webhookSet": "Webhook getriggerd (CRM-koppeling + WhatsApp-automatisering)",
+          "webhookUnset": "Webhook nog niet ingesteld: zet deze aan in de editor (tabblad Bedrijf → Geavanceerd) voor automatische CRM-koppeling en WhatsApp via de API.",
+          "whatsappLabel": "WhatsApp-bericht klaarstaan:",
+          "whatsappSend": "Verstuur via WhatsApp",
+          "again": "Nog een test doen",
+          "failTitle": "Het versturen is mislukt",
+          "failText": "Controleer je internetverbinding en probeer het opnieuw. Lukt het niet? Stuur dan direct een WhatsApp-bericht."
+        },
+        "subject": "[Testfunnel] Aanvraag van {name}",
+        "autoReply": "Hoi {name},\n\nBedankt voor je testaanvraag bij {siteName}! Dit is de automatische bevestiging: ons systeem heeft je formulier direct verwerkt.\n\nWat er nu gebeurt:\n1. Je aanvraag staat in ons klantenoverzicht (CRM).\n2. Je hebt deze e-mail automatisch ontvangen: dat is de trigger.\n3. We nemen binnen 24 uur contact met je op via e-mail of WhatsApp.\n\nMet vriendelijke groet,\n{siteName}",
+        "autoReplyFallback": "Bedankt voor je testaanvraag! Dit is de automatische bevestiging van ons systeem. We nemen binnen 24 uur contact met je op.",
+        "whatsappText": "Hoi {name}, dit is de automatische WhatsApp-bevestiging van je testaanvraag bij {siteName}. Ons systeem reageert direct: dit is de trigger die je testte."
       },
       "settings": {
         "title": "Instellingen",
@@ -922,7 +1001,83 @@
         "nav": "On this site",
         "contact": "Contact",
         "rights": "© {year} {name}",
-        "switchTo": "Nederlands"
+        "switchTo": "Nederlands",
+        "testFunnel": "Try the automation live"
+      },
+      "funnel": {
+        "meta": {
+          "title": "Try our automation live | BenBuilds Solutions",
+          "description": "Fill in the test form and experience right away how smart forms, the customer overview (CRM) and automatic triggers work."
+        },
+        "back": "Back to the website",
+        "hero": {
+          "title": "Try our automation live",
+          "lead": "Fill in the test form below and see for yourself what happens: your details arrive with us immediately, you get an instant confirmation, and our triggers fire.",
+          "cta": "Start the test"
+        },
+        "modules": {
+          "title": "Three modules you are testing now",
+          "intro": "This is exactly what our customers get: no promises, just working systems.",
+          "items": [
+            {
+              "icon": "check",
+              "title": "Smart forms",
+              "text": "Sign-ups arrive with the administrator immediately, all fields neatly in one place."
+            },
+            {
+              "icon": "users",
+              "title": "Customer overview (CRM)",
+              "text": "Every request automatically becomes a row in the customer overview, with status and follow-up."
+            },
+            {
+              "icon": "send",
+              "title": "Automatic triggers",
+              "text": "Immediately after submitting: a personalised email or WhatsApp message to the submitter."
+            }
+          ]
+        },
+        "form": {
+          "title": "Your test request",
+          "intro": "Fill in the form and click send. Check your inbox (and spam folder).",
+          "name": "Name",
+          "namePlaceholder": "Your name",
+          "email": "Email address",
+          "emailPlaceholder": "you@example.com",
+          "phone": "Phone number (for WhatsApp)",
+          "phonePlaceholder": "06 12345678",
+          "company": "Company (optional)",
+          "companyPlaceholder": "Your company",
+          "modulesLabel": "Which modules do you want to test?",
+          "message": "What do you want to work on? (optional)",
+          "messagePlaceholder": "Short message",
+          "optional": "optional",
+          "submit": "Send test request",
+          "sending": "Sending…",
+          "errors": {
+            "nameMissing": "Please enter your name.",
+            "emailMissing": "Please enter your email address.",
+            "emailInvalid": "This email address is not valid.",
+            "phoneMissing": "Please enter your phone number.",
+            "phoneInvalid": "Please enter a valid phone number (10 to 15 digits)."
+          }
+        },
+        "status": {
+          "title": "Live status of your request",
+          "sent": "Form submitted",
+          "admin": "Notification to the administrator ({email})",
+          "reply": "Confirmation email to you ({email})",
+          "webhookSet": "Webhook triggered (CRM link + WhatsApp automation)",
+          "webhookUnset": "Webhook not set yet: enable it in the editor (Company tab → Advanced) for automatic CRM linking and WhatsApp via the API.",
+          "whatsappLabel": "WhatsApp message ready:",
+          "whatsappSend": "Send via WhatsApp",
+          "again": "Run another test",
+          "failTitle": "Sending failed",
+          "failText": "Check your internet connection and try again. Still not working? Send a WhatsApp message directly."
+        },
+        "subject": "[Testfunnel] Request from {name}",
+        "autoReply": "Hi {name},\n\nThank you for your test request at {siteName}! This is the automatic confirmation: our system processed your form immediately.\n\nWhat happens now:\n1. Your request is in our customer overview (CRM).\n2. You received this email automatically: that is the trigger.\n3. We will contact you within 24 hours by email or WhatsApp.\n\nKind regards,\n{siteName}",
+        "autoReplyFallback": "Thank you for your test request! This is the automatic confirmation from our system. We will contact you within 24 hours.",
+        "whatsappText": "Hi {name}, this is the automatic WhatsApp confirmation of your test request at {siteName}. Our system responds instantly: this is the trigger you tested."
       },
       "settings": {
         "title": "Settings",
