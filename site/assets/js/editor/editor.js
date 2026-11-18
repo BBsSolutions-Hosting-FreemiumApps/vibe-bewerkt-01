@@ -975,7 +975,8 @@ async function exportContent() {
 async function shareContent() {
   if (!confirmProblems('versturen')) return;
   const json = toJson(state.content);
-  const { name, email } = state.content.site;
+  const { name } = state.content.site;
+  const email = state.published.site.email;
   const message = `Nieuwe inhoud voor de website van ${name}. Zet dit bestand in de repository (vervang inhoud.json) om het te publiceren.`;
   const file = new File([json], 'inhoud.json', { type: 'application/json' });
 

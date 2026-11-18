@@ -316,9 +316,9 @@ export function renderPage(content, lang, { year = new Date().getFullYear(), pre
           <a class="btn-link" href="#calculator">${f.change}</a>
         </div>
         <input type="hidden" name="pakket" value="" data-package-field>
-        <input type="hidden" name="_subject" value="${fill(f.internalSubject, { name: '' }).replace(' ()', '')}">
+        <input type="hidden" name="_subject" value="${fill(f.internalSubject, { name: '' }).replace(/\s*\(\s*\)\s*$/, '').trimEnd()}">
         <input type="hidden" name="_template" value="table">
-        <input type="text" name="_honey" value="" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="text" name="_honey" value="" class="visually-hidden" tabindex="-1" autocomplete="off">
         ${field({ id: 'f-name', name: 'naam', label: f.name, autocomplete: 'name', placeholder: f.namePlaceholder })}
         ${field({ id: 'f-email', name: 'email', label: f.email, type: 'email', autocomplete: 'email', inputmode: 'email', placeholder: f.emailPlaceholder })}
         ${field({ id: 'f-phone', name: 'telefoon', label: f.phone, type: 'tel', autocomplete: 'tel', inputmode: 'tel', placeholder: f.phonePlaceholder })}
@@ -527,9 +527,11 @@ export function renderPage(content, lang, { year = new Date().getFullYear(), pre
           `d.dataset.theme='${mode}'==='light'||('${mode}'==='system'&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';})();`
       : `(function(){var d=document.documentElement;d.classList.add('js');` +
           `if(new URLSearchParams(location.search).get('edit')==='true'){location.replace('${root}bewerk/');return;}` +
-          `try{var s=localStorage,m=s.getItem('bbs-mode')||'${mode}',a=s.getItem('bbs-accent'),z=s.getItem('bbs-scale');` +
+          `try{var s=localStorage,m=s.getItem('bbs-mode'),a=s.getItem('bbs-accent'),z=s.getItem('bbs-scale');` +
+          `if(!['dark','light','system'].includes(m))m='${mode}';` +
           `d.dataset.theme=m==='light'||(m==='system'&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';` +
-          `if(a)d.dataset.accent=a;if(z)d.dataset.scale=z;}catch(e){}})();`,
+          `if(['${ACCENTS.join("','")}'].includes(a))d.dataset.accent=a;` +
+          `if(['0','1','2'].includes(z))d.dataset.scale=z;}catch(e){}})();`,
   );
 
   const doc = html`<!doctype html>
@@ -539,6 +541,7 @@ export function renderPage(content, lang, { year = new Date().getFullYear(), pre
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${t.meta.title}</title>
 <meta name="description" content="${t.meta.description}">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; form-action https:; base-uri 'none'; object-src 'none'">
 <link rel="canonical" href="${pageUrl(lang)}">
 <link rel="alternate" hreflang="nl" href="${pageUrl('nl')}">
 <link rel="alternate" hreflang="en" href="${pageUrl('en')}">
