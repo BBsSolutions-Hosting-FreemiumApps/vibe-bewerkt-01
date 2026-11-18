@@ -1,0 +1,52 @@
+name: Cloudflare Pages publiceren
+
+# Bij elke push naar de hoofdbranch: testen, de site bouwen uit inhoud.json
+# en de map site/ publiceren op Cloudflare Pages. Werkt ook als de hoofdbranch
+# later een andere naam krijgt (bijvoorbeeld main).
+#
+# Eenmalig instellen in GitHub (Settings -> Secrets and variables -> Actions):
+#   CLOUDFLARE_API_TOKEN    API-token met "Cloudflare Pages:Edit" (of de
+#                           mal "Edit Cloudflare Workers") rechten
+#   CLOUDFLARE_ACCOUNT_ID   account-id, rechts in het Cloudflare-dashboard
+# Bij de eerste deploy wordt automatisch het Pages-project "bbss-website"
+# aangemaakt; daarna staat de site op https://bbss-website.pages.dev.
+#
+# Acties staan vast op een commit-hash: dat eist de organisatie.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+
+      # Eerst testen, dan bouwen: bij een kapotte build/test stopt het hier
+      # met een duidelijke melding en blijft de huidige site online.
+      - name: Testen
+        run: npm test
+
+      # Bouwt de pagina's uit inhoud.json. Klopt de inhoud niet, dan stopt het
+      # hier met een duidelijke melding en blijft de huidige site online.
+      - name: Bouwen
+        run: npm run build
+
+      - name: Publiceren op Cloudflare Pages
+        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3.15.0
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=bbss-website --branch=main
